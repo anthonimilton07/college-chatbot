@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Chatbot - Virtual Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-content">
+                <div class="bot-avatar">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="bot-info">
+                    <h2>College Assistant</h2>
+                    <span class="status">Online</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="clearChat" class="btn-icon" title="Clear Chat">
+                    <i class="fas fa-trash"></i>
+                </button>
+                <button id="toggleTopics" class="btn-icon" title="Show Topics">
+                    <i class="fas fa-list"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Topics Panel -->
+        <div id="topicsPanel" class="topics-panel hidden">
+            <h3>What can I help you with?</h3>
+            <div class="topics-grid">
+                <div class="topic-card" data-topic="admissions">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Admissions</span>
+                </div>
+                <div class="topic-card" data-topic="courses">
+                    <i class="fas fa-book"></i>
+                    <span>Courses</span>
+                </div>
+                <div class="topic-card" data-topic="fees">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>Fees & Payments</span>
+                </div>
+                <div class="topic-card" data-topic="campus">
+                    <i class="fas fa-building"></i>
+                    <span>Campus Life</span>
+                </div>
+                <div class="topic-card" data-topic="housing">
+                    <i class="fas fa-home"></i>
+                    <span>Housing</span>
+                </div>
+                <div class="topic-card" data-topic="support">
+                    <i class="fas fa-life-ring"></i>
+                    <span>Student Support</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="message-avatar">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="message-content">
+                    <div class="message-text">
+                        Welcome to our College Assistant! I'm here to help you with information about admissions, courses, fees, campus facilities, and more. How can I assist you today?
+                    </div>
+                    <div class="message-time">Just now</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator hidden" id="typingIndicator">
+            <div class="typing-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <span>Assistant is typing...</span>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input">
+            <div class="input-container">
+                <input type="text" id="messageInput" placeholder="Ask me about admissions, courses, fees, campus life..." maxlength="500">
+                <button id="sendButton" class="send-button">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="quick-actions">
+                <button class="quick-btn" data-message="What are the admission requirements?">
+                    Admission Requirements
+                </button>
+                <button class="quick-btn" data-message="Tell me about available courses">
+                    Available Courses
+                </button>
+                <button class="quick-btn" data-message="What are the tuition fees?">
+                    Tuition Fees
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

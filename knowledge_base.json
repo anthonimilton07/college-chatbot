@@ -1,0 +1,47 @@
+{
+  "admissions": {
+    "requirements": "To apply for admission, you need: (1) High school diploma or equivalent, (2) Minimum GPA of 3.0, (3) SAT score of 1200+ or ACT score of 26+, (4) Two letters of recommendation, (5) Personal statement essay, (6) Official transcripts from all previous institutions.",
+    "deadline": "Application deadlines: Fall semester - March 31st, Spring semester - October 31st. Early decision deadline is November 15th for fall admission with notification by December 15th.",
+    "process": "Admission process: (1) Submit online application, (2) Pay $50 application fee, (3) Send official transcripts, (4) Submit test scores, (5) Provide recommendation letters, (6) Write personal statement, (7) Interview (if required), (8) Await decision.",
+    "contact": "Admissions Office: Phone (555) 123-4567, Email: admissions@college.edu, Office hours: Mon-Fri 8AM-5PM, Walk-ins welcome 9AM-4PM.",
+    "international": "International students need TOEFL (80+ iBT) or IELTS (6.5+), financial documentation showing $45,000+ for one year, and visa documentation. Application deadline is February 1st.",
+    "transfer": "Transfer students must have 24+ credit hours with minimum 2.5 GPA. Maximum 90 credits can be transferred. Submit college transcripts and course descriptions."
+  },
+  "courses": {
+    "undergraduate": "Undergraduate programs available: Engineering (Civil, Computer, Electrical, Mechanical), Business (Accounting, Finance, Marketing, Management), Arts (English, History, Psychology, Fine Arts), Sciences (Biology, Chemistry, Physics, Mathematics), Pre-Med, Pre-Law.",
+    "graduate": "Graduate programs: MBA, MS in Engineering, MS in Computer Science, MA in Education, MS in Data Science, PhD programs in Sciences and Engineering. Research assistantships available.",
+    "duration": "Program duration: Bachelor's degree - 4 years (120-140 credits), Master's degree - 2 years (30-36 credits), PhD - 4-6 years, Certificate programs - 1 year.",
+    "credits": "Credit requirements: Bachelor's needs 120-140 credits, Master's needs 30-36 credits. Full-time is 12+ credits per semester, part-time is 6-11 credits.",
+    "popular": "Most popular majors: Business Administration, Computer Science, Engineering, Psychology, Biology, English Literature, Mathematics, and Economics.",
+    "online": "Online courses available for many programs. Hybrid options combine online and in-person learning. Fully online degrees available in Business, Education, and Computer Science."
+  },
+  "fees": {
+    "tuition": "Annual tuition: In-state undergraduate $18,000, Out-of-state undergraduate $32,000, Graduate programs $25,000-$40,000. Medical and Law programs have separate fee structures.",
+    "accommodation": "Housing costs: Dormitory $8,000-$12,000/year, Apartments $10,000-$15,000/year, Meal plans $3,000-$4,500/year. Housing deposit is $500.",
+    "scholarships": "Scholarships available: Merit-based (up to $20,000/year), Need-based grants, Athletic scholarships, Departmental awards. Apply by February 1st for best consideration.",
+    "payment": "Payment options: Online portal, bank transfer, check, installment plans (3-4 payments per semester). Late payment fee is $100. Financial aid office helps with payment plans.",
+    "additional": "Additional fees: Student activity fee $300/semester, Technology fee $150/semester, Lab fees $50-$200 per course, Parking permit $200/year, Graduation fee $125.",
+    "financial_aid": "Financial aid: 85% of students receive aid. FAFSA required. Work-study programs available. Emergency loans for unexpected expenses. Veterans benefits accepted."
+  },
+  "campus": {
+    "facilities": "Campus facilities: Modern library with 24/7 study areas, state-of-the-art laboratories, fitness center, Olympic-size pool, multiple dining halls, computer labs, auditoriums, and recreational spaces.",
+    "location": "Located in downtown area with easy access to public transportation. 15 minutes from airport, walking distance to shopping centers, restaurants, and entertainment venues.",
+    "housing": "Housing options: Traditional dormitories (2-4 students per room), suite-style apartments, family housing for married students. All rooms have WiFi, utilities included.",
+    "activities": "Student activities: 100+ clubs and organizations, intramural sports, Greek life, student government, volunteer opportunities, cultural events, career fairs, and study abroad programs.",
+    "dining": "Dining services: 5 dining halls, food courts, coffee shops, convenience stores. Meal plans required for dormitory residents. Vegetarian, vegan, and allergen-free options available.",
+    "safety": "Campus safety: 24/7 security patrol, emergency call boxes, escort services, well-lit pathways, card access to buildings. Safety app for reporting incidents."
+  },
+  "support": {
+    "academic": "Academic support: Tutoring center, writing lab, study groups, academic advisoring, career counseling, internship programs, research opportunities for undergraduates.",
+    "student_services": "Student services: Health center, counseling services, disability services, international student office, veteran services, childcare center, legal aid.",
+    "technology": "Technology services: Free WiFi campus-wide, computer labs, software access, IT help desk, laptop lending program, online learning platform, email accounts.",
+    "library": "Library services: 24/7 access during finals, research assistance, interlibrary loans, study rooms, group collaboration spaces, printing services, digital resources."
+  },
+  "general": {
+    "about": "Established in 1965, we are a comprehensive public university serving 25,000+ students. Accredited by regional accrediting bodies. Known for academic excellence, research opportunities, and strong alumni network.",
+    "contact": "Main contact: Phone (555) 123-4567, Email info@college.edu, Address: 123 University Drive, City, State 12345. Visitor parking available in main lot.",
+    "hours": "Campus hours: Buildings open 6AM-11PM weekdays, 8AM-10PM weekends. Library 24/7 during semester. Administrative offices: Monday-Friday 8AM-5PM.",
+    "accreditation": "Accredited by Middle States Commission on Higher Education. Professional programs hold specialized accreditations (AACSB for Business, ABET for Engineering).",
+    "rankings": "Ranked #75 in National Universities by US News, Top 50 in Engineering programs, #1 in regional student satisfaction surveys for 3 consecutive years."
+  }
+}
