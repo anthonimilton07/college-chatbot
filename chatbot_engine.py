@@ -4,69 +4,72 @@ from difflib import get_close_matches
 from typing import List, Dict, Any
 import random
 
-class CollegeChatbotEngine:
+class KonguChatbotEngine:
     """
-    Core chatbot engine that handles natural language processing
-    and response generation for college-related queries
+    Specialized chatbot engine for Kongu Engineering College, Erode
+    Handles natural language processing and response generation for
+    college-specific queries including TNEA admissions, B.E/B.Tech programs,
+    hostel facilities, and Erode location information
     """
     
     def __init__(self):
-        self.knowledge_base = self._load_knowledge_base()
+        self.knowledge_base = self._load_kongu_knowledge_base()
         self.conversation_history = []
+        self.college_name = "Kongu Engineering College"
+        self.location = "Perundurai, Erode"
+        
+        # Kongu-specific greeting patterns
         self.greeting_patterns = [
-            r'\b(hi|hello|hey|greetings|good morning|good afternoon|good evening)\b',
-            r'\b(what\'s up|how are you|howdy)\b'
+            r'\b(hi|hello|hey|greetings|good morning|good afternoon|good evening|vanakkam)\b',
+            r'\b(what\'s up|how are you|howdy)\b',
+            r'\b(kongu|kec|engineering college)\b.*\b(hi|hello)\b'
         ]
+        
+        # Kongu-specific farewell patterns
         self.farewell_patterns = [
-            r'\b(bye|goodbye|see you|farewell|thanks|thank you)\b',
-            r'\b(that\'s all|no more questions|i\'m done)\b'
+            r'\b(bye|goodbye|see you|farewell|thanks|thank you|nandri)\b',
+            r'\b(that\'s all|no more questions|i\'m done)\b',
+            r'\b(join kongu|see you at kongu|admission confirmed)\b'
         ]
     
-    def _load_knowledge_base(self) -> Dict[str, Any]:
-        """Load the knowledge base from JSON file"""
+    def _load_kongu_knowledge_base(self) -> Dict[str, Any]:
+        """Load the Kongu Engineering College knowledge base from JSON file"""
         try:
             with open('knowledge_base.json', 'r', encoding='utf-8') as file:
                 return json.load(file)
         except FileNotFoundError:
-            # Return default knowledge base if file not found
-            return self._get_default_knowledge_base()
+            # Return default Kongu knowledge base if file not found
+            return self._get_default_kongu_knowledge_base()
     
-    def _get_default_knowledge_base(self) -> Dict[str, Any]:
-        """Return a default knowledge base"""
+    def _get_default_kongu_knowledge_base(self) -> Dict[str, Any]:
+        """Return a default knowledge base for Kongu Engineering College"""
         return {
             "admissions": {
-                "requirements": "General admission requirements include high school diploma, entrance exam scores, and application form.",
-                "deadline": "Admission applications are typically due by March 31st for the fall semester.",
-                "process": "The admission process involves online application, document submission, and entrance exam.",
-                "contact": "For admissions inquiries, contact admissions@college.edu or call (555) 123-4567."
+                "requirements": "For Kongu Engineering College admission: Pass 10+2 with Physics, Chemistry, Mathematics. TNEA rank for government seats. Minimum 60% aggregate. Contact: +91-4294-226602",
+                "tnea": "TNEA (Tamil Nadu Engineering Admissions) counseling usually happens in June-July. Government quota fees around ₹63,000/year.",
+                "management": "Management quota admission available. Fees range from ₹1,50,000 to ₹2,50,000 per year depending on branch.",
+                "contact": "Admissions Office: +91-4294-226602, admission@kongu.ac.in"
             },
             "courses": {
-                "undergraduate": "We offer undergraduate programs in Engineering, Business, Arts, Sciences, and Medicine.",
-                "graduate": "Graduate programs include Master's and PhD degrees in various specializations.",
-                "duration": "Undergraduate programs are typically 4 years, while Master's programs are 2 years.",
-                "credits": "Most undergraduate programs require 120-140 credit hours for graduation."
+                "btech": "B.E/B.Tech programs: CSE, ECE, EEE, Mechanical, Civil, IT, Automobile, Biomedical, Chemical Engineering",
+                "duration": "All B.E/B.Tech programs are 4 years (8 semesters). M.E/M.Tech programs are 2 years.",
+                "popular": "Most popular branches: Computer Science, Electronics and Communication, Information Technology"
             },
-            "fees": {
-                "tuition": "Annual tuition fees range from $15,000 to $35,000 depending on the program.",
-                "accommodation": "Campus housing costs approximately $8,000-12,000 per academic year.",
-                "scholarships": "Merit-based and need-based scholarships are available for eligible students.",
-                "payment": "Fees can be paid online, by check, or through installment plans."
+            "location": {
+                "address": "Kongu Engineering College, Perundurai, Erode - 638060, Tamil Nadu",
+                "transport": "15 km from Erode city. College buses available. Nearest railway: Perundurai (2 km)",
+                "airports": "Coimbatore Airport (60 km), Salem Airport (80 km)"
             },
-            "campus": {
-                "facilities": "Campus includes library, labs, sports complex, cafeteria, and student centers.",
-                "location": "Our main campus is located in the heart of the city with easy transportation access.",
-                "housing": "On-campus dormitories and apartments are available for students.",
-                "activities": "Various clubs, sports teams, and cultural activities are available."
-            },
-            "general": {
-                "about": "We are a prestigious institution committed to academic excellence and student success.",
-                "contact": "Main office: (555) 123-4567, Email: info@college.edu",
-                "hours": "Office hours: Monday-Friday 8:00 AM - 5:00 PM"
+            "contact": {
+                "phone": "+91-4294-226602",
+                "email": "info@kongu.ac.in",
+                "admission_email": "admission@kongu.ac.in",
+                "address": "Perundurai, Erode - 638060, Tamil Nadu"
             }
         }
     
     def get_response(self, user_message: str) -> str:
-        """Generate response based on user message"""
+        """Generate response based on user message for Kongu Engineering College queries"""
         user_message = user_message.lower().strip()
         
         # Add to conversation history
@@ -74,19 +77,19 @@ class CollegeChatbotEngine:
         
         # Check for greetings
         if self._is_greeting(user_message):
-            return self._get_greeting_response()
+            return self._get_kongu_greeting_response()
         
         # Check for farewells
         if self._is_farewell(user_message):
-            return self._get_farewell_response()
+            return self._get_kongu_farewell_response()
         
         # Find best matching response
-        response = self._find_best_response(user_message)
+        response = self._find_kongu_best_response(user_message)
         
         if response:
             return response
         else:
-            return self._get_default_response()
+            return self._get_kongu_default_response()
     
     def _is_greeting(self, message: str) -> bool:
         """Check if message is a greeting"""
@@ -102,34 +105,38 @@ class CollegeChatbotEngine:
                 return True
         return False
     
-    def _get_greeting_response(self) -> str:
-        """Return a greeting response"""
+    def _get_kongu_greeting_response(self) -> str:
+        """Return a Kongu Engineering College specific greeting response"""
         greetings = [
-            "Hello! Welcome to our college chatbot. How can I help you today?",
-            "Hi there! I'm here to answer your questions about our college. What would you like to know?",
-            "Greetings! I'm your virtual assistant for college information. How may I assist you?",
-            "Hello! Feel free to ask me about admissions, courses, fees, or campus life!"
+            "🎓 Welcome to Kongu Engineering College, Erode! I'm your virtual assistant. How can I help you with admissions, courses, or campus information?",
+            "Vanakkam! 🙏 I'm here to help you with information about Kongu Engineering College. Ask me about TNEA admissions, B.E/B.Tech programs, or campus facilities!",
+            "Hello! 👋 Welcome to Kongu Engineering College chatbot. I can help you with admission procedures, fee structure, hostel facilities, and more!",
+            "Greetings from Kongu Engineering College, Perundurai! 🏛️ How can I assist you today with your engineering education queries?"
         ]
         return random.choice(greetings)
     
-    def _get_farewell_response(self) -> str:
-        """Return a farewell response"""
+    def _get_kongu_farewell_response(self) -> str:
+        """Return a Kongu Engineering College specific farewell response"""
         farewells = [
-            "Thank you for using our college chatbot! Have a great day!",
-            "Goodbye! Feel free to reach out anytime if you have more questions.",
-            "You're welcome! Best of luck with your college journey!",
-            "Thank you! Don't hesitate to contact us if you need more information."
+            "Thank you for your interest in Kongu Engineering College! 🎓 For more information, call +91-4294-226602. Best wishes for your engineering journey!",
+            "Goodbye! 👋 Hope to see you at Kongu Engineering College campus soon. Contact us at admission@kongu.ac.in for any further queries!",
+            "Thanks for using Kongu Assistant! 🙏 Feel free to visit our campus at Perundurai, Erode. Good luck with your admissions!",
+            "All the best! 🌟 Kongu Engineering College looks forward to welcoming you. Don't hesitate to contact us for any assistance!"
         ]
         return random.choice(farewells)
     
-    def _find_best_response(self, message: str) -> str:
-        """Find the best response based on keywords and context"""
-        # Define keyword mappings
+    def _find_kongu_best_response(self, message: str) -> str:
+        """Find the best response based on Kongu-specific keywords and context"""
+        # Enhanced keyword mappings for Kongu Engineering College
         keyword_mapping = {
-            'admissions': ['admission', 'apply', 'application', 'entrance', 'requirement', 'deadline', 'eligible'],
-            'courses': ['course', 'program', 'degree', 'major', 'subject', 'curriculum', 'undergraduate', 'graduate'],
-            'fees': ['fee', 'cost', 'tuition', 'payment', 'scholarship', 'financial', 'money', 'price'],
-            'campus': ['campus', 'facility', 'library', 'hostel', 'accommodation', 'housing', 'location', 'activities']
+            'admissions': ['admission', 'tnea', 'apply', 'application', 'entrance', 'requirement', 'deadline', 'eligible', 'management', 'quota', 'counseling', 'rank'],
+            'courses': ['course', 'program', 'degree', 'major', 'subject', 'curriculum', 'btech', 'be', 'cse', 'ece', 'eee', 'mechanical', 'civil', 'it', 'computer', 'electronics'],
+            'fees': ['fee', 'cost', 'tuition', 'payment', 'scholarship', 'financial', 'money', 'price', 'rupees', 'government', 'management'],
+            'campus': ['campus', 'facility', 'library', 'lab', 'laboratory', 'infrastructure', 'building', 'auditorium', 'sports', 'gym'],
+            'hostel': ['hostel', 'accommodation', 'housing', 'mess', 'room', 'boarding', 'lodge', 'stay', 'residential'],
+            'location': ['location', 'address', 'reach', 'transport', 'bus', 'train', 'erode', 'perundurai', 'distance', 'travel', 'route'],
+            'placement': ['placement', 'job', 'career', 'company', 'recruitment', 'package', 'salary', 'internship', 'training'],
+            'contact': ['contact', 'phone', 'email', 'number', 'call', 'office', 'address', 'principal', 'admission']
         }
         
         # Count keyword matches for each category
@@ -145,6 +152,18 @@ class CollegeChatbotEngine:
         # Get the category with highest score
         best_category = max(category_scores, key=category_scores.get)
         
+        # Handle location-specific queries
+        if 'erode' in message or 'perundurai' in message or 'reach' in message:
+            return self._get_location_response()
+        
+        # Handle TNEA specific queries
+        if 'tnea' in message or 'government' in message and 'quota' in message:
+            return self._get_tnea_response()
+        
+        # Handle hostel specific queries  
+        if 'hostel' in message or 'mess' in message or 'accommodation' in message:
+            return self._get_hostel_response()
+        
         # Find specific subcategory within the best category
         if best_category in self.knowledge_base:
             subcategory_data = self.knowledge_base[best_category]
@@ -154,33 +173,86 @@ class CollegeChatbotEngine:
                 if any(word in message for word in subcategory.split()):
                     return content
                 
-            # If no specific subcategory found, return general info
-            if 'general' in subcategory_data:
-                return subcategory_data['general']
-            else:
-                # Return first available subcategory
-                return list(subcategory_data.values())[0]
+            # Return first available subcategory for the category
+            return list(subcategory_data.values())[0]
         
         return None
     
-    def _get_default_response(self) -> str:
-        """Return default response when no match is found"""
+    def _get_location_response(self) -> str:
+        """Get location and transportation specific response"""
+        return ("📍 Kongu Engineering College is located at Perundurai, Erode - 638060, Tamil Nadu. "
+                "🚌 It's 15 km from Erode city with regular college bus services. "
+                "🚂 Nearest railway station: Perundurai (2 km from campus). "
+                "✈️ Airports: Coimbatore (60 km), Salem (80 km). "
+                "Contact transport office for bus route details.")
+    
+    def _get_tnea_response(self) -> str:
+        """Get TNEA specific admission response"""
+        return ("🎓 TNEA (Tamil Nadu Engineering Admissions) counseling for Kongu Engineering College: "
+                "📅 Usually conducted in June-July by Anna University. "
+                "💰 Government quota fees: ₹63,000 per year. "
+                "📋 Requirements: Valid TNEA rank, 60% in 12th with PCM. "
+                "📞 For TNEA guidance, contact: +91-4294-226602")
+    
+    def _get_hostel_response(self) -> str:
+        """Get hostel and accommodation specific response"""
+        return ("🏠 Kongu Engineering College Hostel Facilities: "
+                "👦 Boys Hostel: ₹45,000/year | 👧 Girls Hostel: ₹50,000/year "
+                "❄️ AC rooms available at additional ₹15,000/year. "
+                "🍽️ Includes mess charges with South & North Indian food. "
+                "🛡️ 24/7 security, Wi-Fi, common areas, study rooms. "
+                "📞 Contact: +91-4294-226602 for hostel admission.")
+    
+    def _get_kongu_default_response(self) -> str:
+        """Return default response when no match is found for Kongu queries"""
         default_responses = [
-            "I'm sorry, I didn't quite understand that. Could you please rephrase your question?",
-            "I don't have specific information about that. Could you ask about admissions, courses, fees, or campus life?",
-            "Let me help you with that. Try asking about our admission process, available courses, fee structure, or campus facilities.",
-            "I'm here to help with college-related questions. What would you like to know about admissions, academics, or campus life?"
+            "I'd be happy to help you with information about Kongu Engineering College! Could you please ask about admissions, courses, fees, campus facilities, or hostel information?",
+            "I specialize in Kongu Engineering College information. Try asking about TNEA admissions, B.E/B.Tech programs, fee structure, or campus facilities in Erode.",
+            "Let me help you with Kongu Engineering College queries! Ask me about admission procedures, engineering courses, hostel facilities, or how to reach our Perundurai campus.",
+            "I'm here to assist with Kongu Engineering College information. What would you like to know about our admission process, academic programs, or campus life?"
         ]
         return random.choice(default_responses)
     
-    def get_available_topics(self) -> List[str]:
-        """Return list of available topics"""
+    def get_kongu_topics(self) -> List[str]:
+        """Return list of topics specific to Kongu Engineering College"""
         return [
-            "Admissions Process",
-            "Course Information",
-            "Fee Structure",
-            "Campus Facilities",
-            "Contact Information",
-            "Scholarships",
-            "Housing & Accommodation"
+            "TNEA Admissions & Management Quota",
+            "B.E/B.Tech Engineering Programs", 
+            "Fee Structure & Scholarships",
+            "Campus Facilities & Infrastructure",
+            "Hostel & Mess Facilities",
+            "Location & Transportation from Erode",
+            "Placement & Career Opportunities",
+            "Contact Information & Office Hours"
+        ]
+    
+    def get_contact_details(self) -> Dict[str, str]:
+        """Return Kongu Engineering College contact information"""
+        return {
+            "college_name": "Kongu Engineering College",
+            "phone": "+91-4294-226602",
+            "admission_phone": "+91-4294-226600",
+            "email": "info@kongu.ac.in",
+            "admission_email": "admission@kongu.ac.in",
+            "address": "Perundurai, Erode - 638060, Tamil Nadu, India",
+            "fax": "+91-4294-226666",
+            "website": "www.kongu.ac.in",
+            "established": "1984"
+        }
+    
+    def get_engineering_programs(self) -> List[Dict[str, str]]:
+        """Return list of B.E/B.Tech programs at Kongu Engineering College"""
+        return [
+            {"code": "CSE", "name": "Computer Science and Engineering", "duration": "4 years"},
+            {"code": "ECE", "name": "Electronics and Communication Engineering", "duration": "4 years"},
+            {"code": "EEE", "name": "Electrical and Electronics Engineering", "duration": "4 years"},
+            {"code": "MECH", "name": "Mechanical Engineering", "duration": "4 years"},
+            {"code": "CIVIL", "name": "Civil Engineering", "duration": "4 years"},
+            {"code": "IT", "name": "Information Technology", "duration": "4 years"},
+            {"code": "AUTO", "name": "Automobile Engineering", "duration": "4 years"},
+            {"code": "BME", "name": "Biomedical Engineering", "duration": "4 years"},
+            {"code": "CHEM", "name": "Chemical Engineering", "duration": "4 years"},
+            {"code": "TEXTILE", "name": "Textile Technology", "duration": "4 years"},
+            {"code": "FASHION", "name": "Fashion Technology", "duration": "4 years"},
+            {"code": "FOOD", "name": "Food Technology", "duration": "4 years"}
         ]

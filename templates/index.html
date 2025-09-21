@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>College Chatbot - Virtual Assistant</title>
+    <title>Kongu Engineering College - Virtual Assistant | Erode</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
@@ -12,12 +12,16 @@
         <!-- Header -->
         <div class="chat-header">
             <div class="header-content">
-                <div class="bot-avatar">
-                    <i class="fas fa-graduation-cap"></i>
+                <div class="college-logo">
+                    <div class="logo-circle">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="college-badge">KEC</div>
                 </div>
                 <div class="bot-info">
-                    <h2>College Assistant</h2>
-                    <span class="status">Online</span>
+                    <h2>Kongu Assistant</h2>
+                    <span class="college-name">Kongu Engineering College, Erode</span>
+                    <span class="status">Online • Ready to Help</span>
                 </div>
             </div>
             <div class="header-actions">
@@ -32,31 +36,39 @@
 
         <!-- Topics Panel -->
         <div id="topicsPanel" class="topics-panel hidden">
-            <h3>What can I help you with?</h3>
+            <h3><i class="fas fa-info-circle"></i> What can I help you with about Kongu Engineering College?</h3>
             <div class="topics-grid">
                 <div class="topic-card" data-topic="admissions">
-                    <i class="fas fa-user-plus"></i>
-                    <span>Admissions</span>
+                    <i class="fas fa-user-graduate"></i>
+                    <span>Admissions & TNEA</span>
                 </div>
                 <div class="topic-card" data-topic="courses">
-                    <i class="fas fa-book"></i>
-                    <span>Courses</span>
+                    <i class="fas fa-laptop-code"></i>
+                    <span>B.E/B.Tech Programs</span>
                 </div>
                 <div class="topic-card" data-topic="fees">
-                    <i class="fas fa-dollar-sign"></i>
-                    <span>Fees & Payments</span>
+                    <i class="fas fa-rupee-sign"></i>
+                    <span>Fees & Scholarships</span>
                 </div>
                 <div class="topic-card" data-topic="campus">
-                    <i class="fas fa-building"></i>
-                    <span>Campus Life</span>
+                    <i class="fas fa-school"></i>
+                    <span>Campus & Facilities</span>
                 </div>
-                <div class="topic-card" data-topic="housing">
-                    <i class="fas fa-home"></i>
-                    <span>Housing</span>
+                <div class="topic-card" data-topic="hostel">
+                    <i class="fas fa-bed"></i>
+                    <span>Hostel & Mess</span>
                 </div>
-                <div class="topic-card" data-topic="support">
-                    <i class="fas fa-life-ring"></i>
-                    <span>Student Support</span>
+                <div class="topic-card" data-topic="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Location & Transport</span>
+                </div>
+                <div class="topic-card" data-topic="placement">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Placements & Career</span>
+                </div>
+                <div class="topic-card" data-topic="contact">
+                    <i class="fas fa-phone"></i>
+                    <span>Contact Details</span>
                 </div>
             </div>
         </div>
@@ -65,11 +77,19 @@
         <div class="chat-messages" id="chatMessages">
             <div class="message bot-message">
                 <div class="message-avatar">
-                    <i class="fas fa-graduation-cap"></i>
+                    <i class="fas fa-university"></i>
                 </div>
                 <div class="message-content">
                     <div class="message-text">
-                        Welcome to our College Assistant! I'm here to help you with information about admissions, courses, fees, campus facilities, and more. How can I assist you today?
+                        🎓 <strong>Welcome to Kongu Engineering College, Erode!</strong><br><br>
+                        I'm your virtual assistant, here to help you with information about:
+                        <br>• TNEA Admissions & Management Quota
+                        <br>• B.E/B.Tech Programs & Specializations  
+                        <br>• Fee Structure & Scholarships
+                        <br>• Campus Facilities & Hostel Life
+                        <br>• Location & Transportation from Erode
+                        <br>• Placement Opportunities
+                        <br><br>How can I assist you today? 😊
                     </div>
                     <div class="message-time">Just now</div>
                 </div>
@@ -89,20 +109,23 @@
         <!-- Input Area -->
         <div class="chat-input">
             <div class="input-container">
-                <input type="text" id="messageInput" placeholder="Ask me about admissions, courses, fees, campus life..." maxlength="500">
+                <input type="text" id="messageInput" placeholder="Ask me about TNEA admissions, B.E courses, hostel facilities, Erode location..." maxlength="500">
                 <button id="sendButton" class="send-button">
                     <i class="fas fa-paper-plane"></i>
                 </button>
             </div>
             <div class="quick-actions">
-                <button class="quick-btn" data-message="What are the admission requirements?">
-                    Admission Requirements
+                <button class="quick-btn" data-message="What are the TNEA admission requirements for Kongu Engineering College?">
+                    TNEA Admission Process
                 </button>
-                <button class="quick-btn" data-message="Tell me about available courses">
-                    Available Courses
+                <button class="quick-btn" data-message="Tell me about CSE and IT courses at Kongu Engineering College">
+                    CSE & IT Programs
                 </button>
-                <button class="quick-btn" data-message="What are the tuition fees?">
-                    Tuition Fees
+                <button class="quick-btn" data-message="What are the hostel fees and facilities at Kongu Engineering College?">
+                    Hostel Fees & Facilities
+                </button>
+                <button class="quick-btn" data-message="How to reach Kongu Engineering College from Erode?">
+                    Location & Transport
                 </button>
             </div>
         </div>

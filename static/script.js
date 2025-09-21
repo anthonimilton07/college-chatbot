@@ -259,50 +259,72 @@ function clearChat() {
 function getTopicMessages(topic) {
     const topicMessages = {
         admissions: [
-            "What are the admission requirements?",
-            "When is the application deadline?",
-            "How do I apply for admission?",
-            "What documents do I need for admission?",
-            "Tell me about the admission process"
+            "What are the TNEA admission requirements for Kongu Engineering College?",
+            "When is the admission deadline for management quota?",
+            "How do I apply for admission to Kongu Engineering College?",
+            "What documents are required for admission?",
+            "Tell me about lateral entry admission process",
+            "What is the management quota fee structure?"
         ],
         courses: [
-            "What courses are available?",
-            "Tell me about undergraduate programs",
-            "What graduate programs do you offer?",
-            "How long are the degree programs?",
-            "What are the most popular majors?"
+            "What B.E/B.Tech courses are available at Kongu Engineering College?",
+            "Tell me about Computer Science and Engineering program",
+            "What are the specializations in M.E programs?",
+            "How long is the B.E program duration?",
+            "What is the most popular engineering branch at Kongu?",
+            "Tell me about Information Technology course"
         ],
         fees: [
-            "What are the tuition fees?",
-            "Tell me about scholarships",
-            "What are the payment options?",
-            "How much does accommodation cost?",
-            "Are there any financial aid options?"
+            "What are the TNEA quota fees at Kongu Engineering College?",
+            "Tell me about management quota fees",
+            "What scholarships are available for students?",
+            "What are the hostel fees and charges?",
+            "Are there any fee concessions available?",
+            "What is the total cost for 4 years B.E program?"
         ],
         campus: [
-            "Tell me about campus facilities",
+            "Tell me about campus facilities at Kongu Engineering College",
             "What activities are available on campus?",
-            "Where is the campus located?",
-            "What dining options are available?",
-            "Tell me about campus safety"
+            "Tell me about the library and labs",
+            "What sports facilities are available?",
+            "Tell me about the campus infrastructure",
+            "What is the campus environment like?"
         ],
-        housing: [
-            "What housing options are available?",
-            "How much does campus housing cost?",
-            "Can I get a single room?",
-            "What amenities are included in housing?",
-            "How do I apply for housing?"
+        hostel: [
+            "What are the hostel facilities at Kongu Engineering College?",
+            "How much does hostel accommodation cost?",
+            "Are AC rooms available in hostel?",
+            "What food is served in the mess?",
+            "Tell me about boys and girls hostel facilities",
+            "What are the hostel rules and timings?"
         ],
-        support: [
-            "What student support services are available?",
-            "Is there academic tutoring available?",
-            "What health services are provided?",
-            "Is there career counseling?",
-            "What technology support is available?"
+        location: [
+            "How to reach Kongu Engineering College from Erode?",
+            "What is the exact location of Kongu Engineering College?",
+            "Are college buses available from Erode?",
+            "Which is the nearest railway station to college?",
+            "How far is the college from Coimbatore airport?",
+            "Tell me about transportation facilities"
+        ],
+        placement: [
+            "What is the placement record of Kongu Engineering College?",
+            "Which companies visit for campus recruitment?",
+            "What is the average placement package?",
+            "Tell me about internship opportunities",
+            "How is the placement cell at Kongu Engineering College?",
+            "What training is provided for placements?"
+        ],
+        contact: [
+            "What is the phone number of Kongu Engineering College?",
+            "What is the admission office contact details?",
+            "What is the college email address?",
+            "What are the college office hours?",
+            "How can I contact the principal's office?",
+            "What is the postal address of the college?"
         ]
     };
     
-    return topicMessages[topic] || ["Tell me more about this topic"];
+    return topicMessages[topic] || ["Tell me more about Kongu Engineering College"];
 }
 
 // Local storage for chat history
